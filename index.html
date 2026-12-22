@@ -42,7 +42,13 @@ nav a{text-decoration:none}header nav{display:flex;gap:24px}header nav a{padding
 header .btn{min-height:44px;padding:6px 20px;font-size:16px}
 #lang{min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font:500 16px Jost,"IBM Plex Sans Arabic",sans-serif;cursor:pointer}#lang:hover{border-color:var(--gold);color:var(--gold)}
 .tabs{display:none}
-@media(max-width:1100px){header nav,header .btn{display:none}.tabs{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}.tabs a{display:grid;place-items:center;min-height:56px;font-weight:500;font-size:15.5px}.tabs a:last-child{background:var(--ink);color:var(--paper)}footer{padding-bottom:64px}}
+@media(max-width:1100px){header nav,header .btn{display:none}
+.tabs{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:6px;border-radius:999px;background:rgba(250,246,237,.82);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(128,89,29,.18);box-shadow:0 10px 30px rgba(43,27,18,.22),0 2px 6px rgba(43,27,18,.12);max-width:520px;margin-inline:auto}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:999px;font-size:12.5px;font-weight:500;color:var(--ink);text-decoration:none;transition:background .2s}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.on{background:rgba(128,89,29,.12);color:var(--gold)}
+.tabs a:last-child{background:var(--ink);color:var(--paper)}
+footer{padding-bottom:96px}}
 </style>
 <header><div class="wrap">
   <a class="brand" href="#top" aria-label="Ashwood"><svg viewBox="-50 -50 100 100" aria-hidden="true" data-mark></svg><b>Ashwood</b></a>
@@ -50,7 +56,7 @@ header .btn{min-height:44px;padding:6px 20px;font-size:16px}
   <button id="lang" type="button">EN</button>
   <a class="btn" data-wa="السلام عليكم، شفت سايت Ashwood وعايز أستفسر." data-wa-en="Hello, I saw the Ashwood website and have a question." data-en="WhatsApp">واتساب</a>
 </div></header>
-<nav class="tabs"><a href="#work" data-en="Work">أعمالنا</a><a href="#design" data-en="Design">صمّم بابك</a><a data-tel data-en="Call">اتصل</a><a data-wa="السلام عليكم، شفت سايت Ashwood وعايز أستفسر." data-wa-en="Hello, I saw the Ashwood website and have a question." data-en="WhatsApp">واتساب</a></nav>
+<nav class="tabs" aria-label="Quick links"><a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span data-en="Work">أعمالنا</span></a><a href="#design"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M15 12.5h1.5"/></svg><span data-en="Design">صمّم بابك</span></a><a data-tel><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><span data-en="Call">اتصل</span></a><a data-wa="السلام عليكم، شفت سايت Ashwood وعايز أستفسر." data-wa-en="Hello, I saw the Ashwood website and have a question."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 8.6c0 3.5 2.9 6.4 6.4 6.4l1-1.6-2-1-1 .9a5 5 0 0 1-2.7-2.7l.9-1-1-2z"/></svg><span data-en="WhatsApp">واتساب</span></a></nav>
 
 <main id="top">
 <style>
@@ -400,6 +406,7 @@ const setLang = v => { en = v ? 1 : 0; const h = document.documentElement; h.lan
   ext($('#loc'), SITE.map || wa(en ? 'Hello, please send me the workshop location.' : 'السلام عليكم، عايز لوكيشن الورشة.'));
   $('#soc').innerHTML = SITE.social.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--glow)"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : `<div><b>${esc(s.name)}</b><span>${en?'Coming soon':'قريبًا'}</span></div>`).join('');
   gallery(); options(); preview(); measure(); if (cw) build(); };
+{ const T = [...document.querySelectorAll('.tabs a[href^="#"]')], S = T.map(a => document.querySelector(a.getAttribute('href'))); const spy = () => { const y = innerHeight * .4; let k = -1; S.forEach((s, i) => { if (s && s.getBoundingClientRect().top < y) k = i; }); T.forEach((a, i) => a.classList.toggle('on', i === k && S[k].getBoundingClientRect().bottom > y)); }; addEventListener('scroll', spy, { passive: true }); spy(); }
 $('#lang').onclick = () => { setLang(!en); try { localStorage.setItem('ashwood-lang', en ? 'en' : 'ar'); } catch {} keep(); };
 
 /* ---------- hero: grain flowing around the logo ---------- */
