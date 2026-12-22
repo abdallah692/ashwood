@@ -394,7 +394,7 @@ const setLang = v => { en = v ? 1 : 0; const h = document.documentElement; h.lan
   $$('[data-en]').forEach(e => e.textContent = en ? e.dataset.en : e.dataset.ar); $$('[data-ph]').forEach(e => e.placeholder = en ? e.dataset.ph : e.dataset.pa);
   $$('[data-wa]').forEach(a => ext(a, wa(en ? a.dataset.waEn : a.dataset.wa)));
   $$('[data-tel]').forEach(a => { a.href = 'tel:+2' + SITE.phone; if (a.dataset.tel) a.textContent = SITE.phone.replace(/(\d{4})(\d{3})(\d+)/, '$1 $2 $3'); });
-  const b = $('#lang'); b.textContent = en ? 'عربي' : 'EN'; b.setAttribute('aria-label', en ? 'اعرض السايت بالعربي' : 'View the site in English'); b.lang = en ? 'ar' : 'en';
+  document.title = en ? 'Ashwood | Doors & Decor' : 'Ashwood للأبواب والديكور'; const b = $('#lang'); b.textContent = en ? 'عربي' : 'EN'; b.setAttribute('aria-label', en ? 'اعرض السايت بالعربي' : 'View the site in English'); b.lang = en ? 'ar' : 'en';
   $('#addr').innerHTML = SITE.address.map(l => `<span>${esc(L(l))}</span>`).join('');
   $('#loc').textContent = SITE.map ? (en ? 'Open in Google Maps' : 'افتح المكان على الخريطة') : (en ? 'Ask for the location' : 'اطلب اللوكيشن على واتساب');
   ext($('#loc'), SITE.map || wa(en ? 'Hello, please send me the workshop location.' : 'السلام عليكم، عايز لوكيشن الورشة.'));
