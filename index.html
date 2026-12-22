@@ -398,7 +398,7 @@ const setLang = v => { en = v ? 1 : 0; const h = document.documentElement; h.lan
   $('#addr').innerHTML = SITE.address.map(l => `<span>${esc(L(l))}</span>`).join('');
   $('#loc').textContent = SITE.map ? (en ? 'Open in Google Maps' : 'افتح المكان على الخريطة') : (en ? 'Ask for the location' : 'اطلب اللوكيشن على واتساب');
   ext($('#loc'), SITE.map || wa(en ? 'Hello, please send me the workshop location.' : 'السلام عليكم، عايز لوكيشن الورشة.'));
-  $('#soc').innerHTML = SITE.social.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b><span>${en?'Visit page':'افتح الصفحة'}</span></a>` : `<div><b>${esc(s.name)}</b><span>${en?'Coming soon':'قريبًا'}</span></div>`).join('');
+  $('#soc').innerHTML = SITE.social.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--glow)"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : `<div><b>${esc(s.name)}</b><span>${en?'Coming soon':'قريبًا'}</span></div>`).join('');
   gallery(); options(); preview(); measure(); if (cw) build(); };
 $('#lang').onclick = () => { setLang(!en); try { localStorage.setItem('ashwood-lang', en ? 'en' : 'ar'); } catch {} keep(); };
 
