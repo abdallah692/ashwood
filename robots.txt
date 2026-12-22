@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /card/
+Sitemap: https://ashwooddoors.com/sitemap.xml

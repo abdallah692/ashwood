@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Ashwood</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="canonical" href="https://ashwooddoors.com/">
+<script>
+/* Visits from the printed card land here, get counted, then go to the home page. */
+(function(){
+var go=function(){location.replace('/?from=card')};
+fetch('/index.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/stats: '([^']*)'/);var code=m&&m[1];
+ if(!code)return go();var i=new Image();i.onload=i.onerror=go;i.src='https://'+encodeURIComponent(code)+'.goatcounter.com/count?p=%2Fcard&t=Card%20scan&rnd='+Math.random();setTimeout(go,1500)}).catch(go)})();
+</script>
+<meta http-equiv="refresh" content="3;url=/?from=card">
+<style>body{margin:0;display:grid;place-items:center;height:100vh;background:#f3ede0;color:#80591d;font:600 20px Georgia,serif}</style>
+</head><body>Ashwood</body></html>
